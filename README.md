@@ -1,6 +1,6 @@
 # WHEPStreamKit
 
-**当前版本：1.0.0**
+**当前版本：1.0.2**
 
 iOS WHEP 协议 WebRTC 直播拉流组件库，内置 WebRTC.xcframework，支持 Swift / Objective-C / CocoaPods / SPM。
 
@@ -52,7 +52,7 @@ pod 'WHEPStreamKit/Core'
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/inmine/WHEPStreamKit.git", exact: "1.0.0")
+    .package(url: "https://github.com/inmine/WHEPStreamKit.git", exact: "1.0.2")
 ]
 ```
 

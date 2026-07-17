@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'WHEPStreamKit'
-  s.version          = '1.0.0'
+  s.version          = '1.0.2'
   s.summary          = 'WHEP WebRTC live streaming player for iOS with Swift and Objective-C APIs.'
   s.description      = <<-DESC
     WHEPStreamKit wraps WebRTC.xcframework to provide a production-ready WHEP pull-stream player.
