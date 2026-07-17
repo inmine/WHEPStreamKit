@@ -130,10 +130,6 @@ player.delegate = self;
 
 完整 API 见 `WHEPStreamPlayerDelegate` 与 `WHEPStreamPlayerCallbacks`。
 
-## 发布
-
-详见 [PUBLISHING.md](PUBLISHING.md)。
-
 ## License
 
 MIT
