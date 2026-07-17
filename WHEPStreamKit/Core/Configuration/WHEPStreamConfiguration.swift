@@ -4,10 +4,10 @@
 //
 
 import Foundation
-import WebRTC
+@preconcurrency import WebRTC
 
 /// WHEP 播放器全局配置，可在创建播放器前按需覆盖默认值。
-public struct WHEPStreamConfiguration: Sendable {
+public struct WHEPStreamConfiguration {
     /// 最大自动重连次数
     public var maxRetryAttempts: Int
     /// 连接稳定判定窗口（秒），窗口内 ICE 抖动不触发重连

@@ -11,10 +11,10 @@ extension AVAudioSession {
         let session = AVAudioSession.sharedInstance()
         do {
             if speakerOn {
-                try session.setCategory(.playback, mode: .default, options: .allowBluetooth)
+                try session.setCategory(.playback, mode: .default, options: .allowBluetoothHFP)
                 try session.overrideOutputAudioPort(.speaker)
             } else {
-                try session.setCategory(.playAndRecord, mode: .default, options: .allowBluetooth)
+                try session.setCategory(.playAndRecord, mode: .default, options: .allowBluetoothHFP)
                 try session.overrideOutputAudioPort(.none)
             }
             try session.setActive(true)

@@ -102,7 +102,7 @@ WHEPStreamVideoView(
 ## Objective-C 快速开始
 
 ```objc
-#import <WHEPStreamKit/WHEPStreamKit-ObjC.h>
+@import WHEPStreamKit;
 #import <WebRTC/WebRTC.h>
 
 RTCMTLVideoView *view = [[RTCMTLVideoView alloc] init];
@@ -111,6 +111,8 @@ WHEPStreamPlayerBridge *player =
 player.delegate = self;
 [player play];
 ```
+
+> Objective-C 项目使用 `pod 'WHEPStreamKit/ObjectiveC'`，并通过 `@import WHEPStreamKit` 引入 `WHEPStreamPlayerBridge` 与 `WHEPStreamPlayerDelegateObjC`。
 
 ## 主要回调
 

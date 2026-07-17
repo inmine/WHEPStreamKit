@@ -18,7 +18,8 @@ Pod::Spec.new do |s|
 
   s.subspec 'Core' do |core|
     core.vendored_frameworks = 'Frameworks/WebRTC.xcframework'
-    core.source_files        = 'WHEPStreamKit/Core/**/*.swift'
+    core.source_files        = 'WHEPStreamKit/WHEPStreamKit.h', 'WHEPStreamKit/Core/**/*.swift'
+    core.public_header_files = 'WHEPStreamKit/WHEPStreamKit.h'
     core.frameworks            = 'Foundation', 'UIKit', 'AVFoundation', 'Network'
     core.weak_frameworks       = 'MetalKit'
   end

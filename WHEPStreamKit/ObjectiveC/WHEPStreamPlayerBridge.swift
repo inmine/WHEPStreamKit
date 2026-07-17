@@ -1,5 +1,5 @@
 //
-//  WHEPStreamPlayerBridgeImpl.swift
+//  WHEPStreamPlayerBridge.swift
 //  WHEPStreamKit
 //
 
@@ -7,15 +7,21 @@ import UIKit
 import WebRTC
 
 /// Objective-C 桥接实现，将 Swift 播放器回调映射为 ObjC 代理方法。
-@objc(WHEPStreamPlayerBridge)
-public final class WHEPStreamPlayerBridgeImpl: NSObject, WHEPStreamPlayerDelegate {
+@objcMembers
+public final class WHEPStreamPlayerBridge: NSObject, WHEPStreamPlayerDelegate {
     @objc public weak var delegate: WHEPStreamPlayerDelegateObjC?
     @objc public let renderView: RTCMTLVideoView
     @objc public let whepURL: String
     @objc public weak var containerView: UIView? {
         didSet { player.containerView = containerView }
     }
-    @objc public private(set) var muted: Bool = true
+    private var mutedStorage = true
+
+    @objc(isMuted)
+    public var muted: Bool {
+        mutedStorage
+    }
+
     @objc public private(set) var loadingPhase: WHEPStreamLoadingPhaseObjC = .idle
     @objc public var loadingProgress: Double { player.loadingPhase.estimatedProgress }
     @objc public var isPlaying: Bool { player.metrics.isPlaying }
@@ -45,8 +51,9 @@ public final class WHEPStreamPlayerBridgeImpl: NSObject, WHEPStreamPlayerDelegat
         player.stop()
     }
 
-    @objc public func setMuted(_ muted: Bool) {
-        self.muted = muted
+    @objc(setMuted:)
+    public func setMuted(_ muted: Bool) {
+        mutedStorage = muted
         player.setMuted(muted)
     }
 
@@ -112,7 +119,7 @@ public final class WHEPStreamPlayerBridgeImpl: NSObject, WHEPStreamPlayerDelegat
     }
 
     public func whepStreamPlayer(_ player: WHEPStreamPlayer, didChangeMuted muted: Bool) {
-        self.muted = muted
+        mutedStorage = muted
         delegate?.whepStreamPlayerBridge?(self, didChangeMuted: muted)
     }
 
@@ -152,35 +159,12 @@ public final class WHEPStreamPlayerBridgeImpl: NSObject, WHEPStreamPlayerDelegat
 
     private func mapNetworkStatus(_ status: WHEPStreamNetworkStatus) -> WHEPStreamNetworkStatusObjC {
         switch status {
-        case .notReachable: return .notReachable
-        case .reachableViaWiFi: return .wifi
-        case .reachableViaWWAN: return .wwan
+        case .notReachable:
+            return WHEPStreamNetworkStatusObjC(rawValue: 0)!
+        case .reachableViaWiFi:
+            return WHEPStreamNetworkStatusObjC(rawValue: 1)!
+        case .reachableViaWWAN:
+            return WHEPStreamNetworkStatusObjC(rawValue: 2)!
         }
     }
-}
-
-extension WHEPStreamLoadingPhaseObjC {
-    static let idle = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCIdle)
-    static let initializing = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCInitializing)
-    static let creatingPeerConnection = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCCreatingPeerConnection)
-    static let creatingOffer = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCCreatingOffer)
-    static let settingLocalDescription = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCSettingLocalDescription)
-    static let sendingOffer = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCSendingOffer)
-    static let waitingAnswer = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCWaitingAnswer)
-    static let settingRemoteDescription = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCSettingRemoteDescription)
-    static let gatheringICE = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCGatheringICE)
-    static let connecting = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCConnecting)
-    static let receivingVideoTrack = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCReceivingVideoTrack)
-    static let receivingAudioTrack = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCReceivingAudioTrack)
-    static let firstFrameRendered = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCFirstFrameRendered)
-    static let playing = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCPlaying)
-    static let reconnecting = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCReconnecting)
-    static let stopped = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCStopped)
-    static let failed = WHEPStreamLoadingPhaseObjC(WHEPStreamLoadingPhaseObjCFailed)
-}
-
-extension WHEPStreamNetworkStatusObjC {
-    static let notReachable = WHEPStreamNetworkStatusObjC(WHEPStreamNetworkStatusObjCNotReachable)
-    static let wifi = WHEPStreamNetworkStatusObjC(WHEPStreamNetworkStatusObjCWiFi)
-    static let wwan = WHEPStreamNetworkStatusObjC(WHEPStreamNetworkStatusObjCWWAN)
 }

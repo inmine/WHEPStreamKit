@@ -13,4 +13,3 @@ FOUNDATION_EXPORT const unsigned char WHEPStreamKitVersionString[];
 
 #import "WHEPStreamLoadingPhaseObjC.h"
 #import "WHEPStreamPlayerDelegateObjC.h"
-#import "WHEPStreamPlayerBridge.h"
